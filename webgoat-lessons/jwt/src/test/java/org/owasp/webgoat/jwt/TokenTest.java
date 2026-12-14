@@ -23,8 +23,8 @@
 package org.owasp.webgoat.jwt;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.JwsHeader;
-import io.jsonwebtoken.Jwt;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SigningKeyResolverAdapter;
 import io.jsonwebtoken.impl.TextCodec;
@@ -50,13 +50,13 @@ public class TokenTest {
                 .setClaims(claims)
                 .signWith(io.jsonwebtoken.SignatureAlgorithm.HS512, key).compact();
         log.debug(token);
-        Jwt jwt = Jwts.parser().setSigningKey("qwertyqwerty1234").parse(token);
+        Jws<Claims> jwt = Jwts.parser().setSigningKey("qwertyqwerty1234").parseClaimsJws(token);
         jwt = Jwts.parser().setSigningKeyResolver(new SigningKeyResolverAdapter() {
             @Override
             public byte[] resolveSigningKeyBytes(JwsHeader header, Claims claims) {
                 return TextCodec.BASE64.decode(key);
             }
-        }).parse(token);
+        }).parseClaimsJws(token);
 
     }
 
